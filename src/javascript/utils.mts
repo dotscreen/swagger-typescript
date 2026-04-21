@@ -230,7 +230,6 @@ function appendNullToTsType(type: string): string {
  */
 function handleRefType(
   $ref: string,
-  schemasMap?: Map<string, Schema>,
   nullable: boolean = false,
 ): string {
   const refArray = $ref.split("/");
@@ -462,11 +461,12 @@ function getTsType(
     discriminator,
   } = schema as Schema;
 
+  const explicitNullable = isSchemaMarkedNullable(schema as Schema);
   const schemaNullable = isSchemaNullable(schema as Schema, schemasMap);
 
   // Handle reference types
   if ($ref) {
-    return handleRefType($ref, schemasMap, schemaNullable);
+    return handleRefType($ref, explicitNullable);
   }
 
   // Handle enum types
@@ -562,16 +562,14 @@ function getObjectType(
           name,
         },
       ) => {
-        const nullable = isSchemaNullable(schema, schemasMap);
         const tsType = getTsType(schema, config, schemasMap);
-        const typeWithNullable = nullable ? appendNullToTsType(tsType) : tsType;
 
         return `${prev}${getJsdoc({
           ...schema,
           deprecated:
             deprecated || deprecatedMessage ? deprecatedMessage : undefined,
           example,
-        })}"${name}"${optional ? "?" : ""}: ${typeWithNullable};`;
+        })}"${name}"${optional ? "?" : ""}: ${tsType};`;
       },
       "",
     );

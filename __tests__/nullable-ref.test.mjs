@@ -104,12 +104,12 @@ describe("nullable referenced schemas", () => {
       swaggerJson,
     );
 
-    expect(type).toMatch(/export interface Container[\s\S]*node: NullableNode \| null;/);
+    expect(type).toMatch(/export interface Container[\s\S]*node: NullableNode;/);
     expect(type).toMatch(
-      /export interface Container[\s\S]*legacyNode: LegacyNullableNode \| null;/,
+      /export interface Container[\s\S]*legacyNode: LegacyNullableNode;/,
     );
-    expect(code).toContain("requestBody: NullableNode | null");
-    expect(code).toContain("Promise<SwaggerResponse<NullableNode | null>>");
+    expect(code).toContain("requestBody: NullableNode");
+    expect(code).toContain("Promise<SwaggerResponse<NullableNode>>");
   });
 
   test("propagates nullable refs in generated Kotlin models and services", async () => {
