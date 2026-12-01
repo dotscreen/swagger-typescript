@@ -279,13 +279,7 @@ exports[`enums generate enum: generate type 1`] = `
  * @version 6
  */
 
-export enum EnumWithoutName {
-  \\"0\\" = 0,
-  \\"1\\" = 1,
-  \\"2\\" = 2,
-  \\"10\\" = 10,
-  \\"30\\" = 30,
-}
+export type EnumWithoutName = 0 | 1 | 2 | 10 | 30;
 
 export type GetSettlementV1PrivateSettlementGetQueryParams = {
   EndDate?: string;

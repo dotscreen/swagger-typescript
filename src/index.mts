@@ -14,6 +14,7 @@ import {
   majorVersionsCheck,
 } from "./utils.mjs";
 import { swaggerToOpenApi } from "./utilities/swaggerToOpenApi.mjs";
+import { inlineDeepRefs } from "./utilities/inlineDeepRefs.mjs";
 import chalk from "chalk";
 import { partialUpdateJson } from "./updateJson.mjs";
 import { default as postmanToOpenApi } from "postman-ke-openapi";
@@ -227,12 +228,16 @@ async function dispatchToGenerator(
   config: Config,
   input: SwaggerJson,
 ): Promise<void> {
+  // Refs into a component's internals (e.g. `.../Airing/properties/start`)
+  // have no named type: inline them before any generator sees them.
+  const resolvedInput = inlineDeepRefs(input);
+
   switch (config.language) {
     case "kotlin":
-      await generateKotlinService(config, input);
+      await generateKotlinService(config, resolvedInput);
       break;
     default:
-      await generateJavascriptService(config, input);
+      await generateJavascriptService(config, resolvedInput);
       break;
   }
 }

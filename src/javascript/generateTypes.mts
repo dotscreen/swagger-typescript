@@ -145,7 +145,14 @@ function generateEnumDefinition(
   enumNames: string[] | undefined,
   config: Config,
 ): string {
-  if (config.generateEnumAsType) {
+  // TypeScript enum members cannot have numeric names, and enum values can
+  // only be strings or numbers: without x-enumNames, a non-string enum is
+  // emitted as a union of literals (e.g. `6 | 8 | 12`).
+  const hasNonStringValue = enumValues.some(
+    (value) => typeof value !== "string",
+  );
+
+  if (config.generateEnumAsType || (hasNonStringValue && !enumNames)) {
     return generateEnumAsTypeUnion(name, enumValues);
   }
 

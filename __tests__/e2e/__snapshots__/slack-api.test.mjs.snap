@@ -14369,15 +14369,11 @@ export type Defs_group_id = string;
 
 /** Default failure response */
 
-export enum Defs_ok_false {
-  \\"false\\" = false,
-}
+export type Defs_ok_false = false;
 
 /** Default success response */
 
-export enum Defs_ok_true {
-  \\"true\\" = true,
-}
+export type Defs_ok_true = true;
 
 /**
  * App ID or empty string
